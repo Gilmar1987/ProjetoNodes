@@ -1,3 +1,4 @@
+import 'dotenv/config';
 const {
     DB_DIALECT,
     DB_HOST,
