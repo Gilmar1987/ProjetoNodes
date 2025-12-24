@@ -134,4 +134,30 @@ Invoke-RestMethod -Method Put -Uri http://localhost:3000/usuarios/<UUID> -Conten
 ## Observações
 - `PORT` pode ser definido via ambiente (`set PORT=4000` no Windows) para alterar a porta.
 - Testes de API de exemplo em `test_api_v2.js` (executar com `node test_api_v2.js`).
+- 
+- 
+- - Iniciar container existente: docker start projetonodes-postgres
+- Verificar containers: docker ps -a
+- Criar e iniciar (se não existir):
+  - docker run -d --name projetonodes-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=usersdb -p 5432:5432 postgres
+- Ver logs do banco: docker logs -f projetonodes-postgres
+Ambiente
+
+- Ajustar .env na raiz:
+  - DB_HOST=localhost
+  - DB_USERNAME=postgres
+  - DB_PASSWORD=postgres
+  - DB_NAME=usersdb
+Migrações
+
+- Aplicar migrações: npx sequelize-cli db:migrate
+Aplicação
+
+- Instalar dependências: npm install
+- Iniciar servidor: npm start
+- Iniciar com watch: npm run dev
+Teste Rápido
+
+- Listar usuários: curl http://localhost:3000/usuarios
+- Fluxo CRUD completo: .\scripts\crud_flow.ps1
 
